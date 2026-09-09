@@ -121,7 +121,7 @@ REPORT = Tool(
     hashed_parameters=_report_hashed,
     artifact_name=_report_name,
     default_durability="durable",
-    notes="tcat-analysis-coox. Reads a publication document and walks provenance "
+    notes="tcat-campaign-coox. Reads a publication document and walks provenance "
           "backwards from every artifact it names. Emits satisfied / partial / "
           "gap -- never N-A.",
 )
