@@ -26,7 +26,7 @@ import argparse
 import json
 from pathlib import Path
 from tcat_report import __version__  # noqa: E402
-from tcat_analysis.sdk.contract import RunContext, Tool, ToolError, entry_point
+from tcat_tool.sdk.contract import RunContext, Tool, ToolError, entry_point
 from . import report as report_mod
 from tcat_kinetics._cli import SPOKE, _short_name  # noqa: F401
 
@@ -73,7 +73,7 @@ def _report(ctx: RunContext) -> None:
     path = Path(ctx.args.publication).resolve()
     publication = json.loads(path.read_text(encoding="utf-8"))
 
-    from tcat_standard import validate_publication
+    from tcat_data import validate_publication
 
     report = validate_publication(publication)
     if not report.ok:

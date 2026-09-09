@@ -30,7 +30,7 @@ import json
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from tcat_standard.profiles import trace_ai_checklist, trace_ai_claims
+from tcat_data.profiles import trace_ai_checklist, trace_ai_claims
 
 #: The three verdicts. There is deliberately no fourth for "not applicable".
 SATISFIED, PARTIAL, GAP = "satisfied", "partial", "gap"

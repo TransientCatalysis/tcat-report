@@ -30,7 +30,7 @@ def _publication() -> dict:
 def test_the_example_publication_is_valid():
     """It is the fixture for everything below, and an invalid one would make the
     generator's refusal the thing under test rather than its output."""
-    from tcat_standard import validate_publication
+    from tcat_data import validate_publication
 
     assert validate_publication(_publication()).ok
 
@@ -39,7 +39,7 @@ def test_every_checklist_item_gets_a_verdict(tmp_path):
     """No item may be skipped. An 18-item checklist that answers 15 is not a
     checklist, and the missing three are exactly the ones nobody looked at."""
     built = report_mod.build(_publication(), tmp_path)
-    from tcat_standard.profiles import trace_ai_checklist
+    from tcat_data.profiles import trace_ai_checklist
 
     assert {i["id"] for i in built["items"]} == {
         i["id"] for i in trace_ai_checklist()["items"]}
