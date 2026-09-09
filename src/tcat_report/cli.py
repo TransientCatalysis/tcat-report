@@ -104,6 +104,9 @@ def _report(ctx: RunContext) -> None:
 REPORT = Tool(
     spoke=SPOKE,
     version=__version__,
+    # The tcat-* libraries whose source is part of this tool's identity. Declared,
+    # and a test asserts the declaration covers the measured import closure.
+    libraries=("tcat_kinetics",),  # only for the shared CLI helpers in tcat_kinetics._cli
     name="tcat-report",
     prefix="report",
     help="Fill the pinned TRACE-AI checklist from accumulated provenance.",
