@@ -17,7 +17,7 @@ from pathlib import Path
 
 import pytest
 
-from tcat_coox import report as report_mod
+from tcat_report import report as report_mod
 
 SPOKE = Path(__file__).resolve().parent.parent
 PUBLICATION = SPOKE / "examples" / "publication-coox-prbs.json"
