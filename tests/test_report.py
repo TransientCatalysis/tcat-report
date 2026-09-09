@@ -20,7 +20,10 @@ import pytest
 from tcat_report import report as report_mod
 
 SPOKE = Path(__file__).resolve().parent.parent
-PUBLICATION = SPOKE / "examples" / "publication-coox-prbs.json"
+# The CO-oxidation campaign's real publication record, frozen here as the fixture
+# when this tool left that repository (2026-09-09); the live one stays with the
+# campaign.
+PUBLICATION = SPOKE / "tests" / "fixtures" / "publication-coox-prbs.json"
 
 
 def _publication() -> dict:
@@ -167,7 +170,7 @@ def _tcat(*argv, store):
 def test_dry_run_exits_zero_and_prints_one_id(tmp_path):
     """tcat-conform skips this for a boundary tool because it cannot invent a
     publication document. The obligation lands here instead."""
-    done = _tcat("tcat-report-coox", "--publication", str(PUBLICATION), "--dry-run",
+    done = _tcat("tcat-report", "--publication", str(PUBLICATION), "--dry-run",
                  store=tmp_path)
     assert done.returncode == 0, done.stderr
     lines = [ln for ln in done.stdout.strip().splitlines() if ln.strip()]
@@ -177,7 +180,7 @@ def test_dry_run_exits_zero_and_prints_one_id(tmp_path):
 
 @pytest.mark.conformance
 def test_dry_run_commits_nothing(tmp_path):
-    _tcat("tcat-report-coox", "--publication", str(PUBLICATION), "--dry-run",
+    _tcat("tcat-report", "--publication", str(PUBLICATION), "--dry-run",
           store=tmp_path)
     assert not list(tmp_path.rglob("trace-ai-checklist.json"))
 
@@ -186,9 +189,9 @@ def test_dry_run_commits_nothing(tmp_path):
 def test_the_checklist_version_is_hashed(tmp_path):
     """Two reports at different checklist versions answer differently-worded
     questions and must not collide on one id."""
-    first = _tcat("tcat-report-coox", "--publication", str(PUBLICATION), "--dry-run",
+    first = _tcat("tcat-report", "--publication", str(PUBLICATION), "--dry-run",
                   store=tmp_path).stdout.strip()
-    again = _tcat("tcat-report-coox", "--publication", str(PUBLICATION), "--dry-run",
+    again = _tcat("tcat-report", "--publication", str(PUBLICATION), "--dry-run",
                   "--param", "checklist_version=9.9.9", store=tmp_path).stdout.strip()
     assert first and again and first != again
 
@@ -198,6 +201,6 @@ def test_an_invalid_publication_is_refused(tmp_path):
     bad = tmp_path / "bad-publication.json"
     bad.write_text(json.dumps({"schema_version": "0.1.0", "publication_id": "x"}),
                    encoding="utf-8")
-    done = _tcat("tcat-report-coox", "--publication", str(bad), store=tmp_path)
+    done = _tcat("tcat-report", "--publication", str(bad), store=tmp_path)
     assert done.returncode != 0
     assert "publication" in done.stderr.lower()
