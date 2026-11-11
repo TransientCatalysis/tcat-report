@@ -1,13 +1,12 @@
 {
   "schema_version": "0.1.0",
   "publication_id": "coox-prbs-identifiability-2026",
-  "title": "Elementary rate constants for CO oxidation on Pd/SiO2 from PRBS transients, derived end to end from raw mass-spectrometer counts",
+  "title": "Elementary rate constants for CO oxidation from PRBS transients, derived end to end from raw mass-spectrometer counts",
   "status": "drafting",
   "year": 2026,
   "objective": {
     "label": "1b-mechanism",
-    "milestone": "M3",
-    "notes": "Reproduce the published PSU CO-oxidation fit from instrument-native counts through a recorded calibration, and report which elementary constants the CO2 channel actually determines."
+    "notes": "Fit a CO-oxidation mechanism from instrument-native counts through a recorded calibration, and report which elementary constants the CO2 channel actually determines."
   },
   "authors": [
     "A. J. Medford"
@@ -17,42 +16,42 @@
   ],
   "artifacts": [
     {
-      "ref": "art://fit-campaign-2026-08-26-2db983",
+      "ref": "art://fit-campaign-2026-11-11-0a1b2c",
       "kind": "artifact",
       "role": "figure",
       "notes": "The campaign fit behind the rate-constant table and the Arrhenius figure."
     },
     {
-      "ref": "art://conc-coox-b29-run5-186c-2026-08-26-ff375e",
+      "ref": "art://conc-synth-coox-450k-a-2026-11-11-abc123",
       "kind": "dataset",
       "role": "underlying_data"
     },
     {
-      "ref": "art://conc-coox-b29-run3-191c-2026-08-26-99707b",
+      "ref": "art://conc-synth-coox-460k-a-2026-11-11-bcd234",
       "kind": "dataset",
       "role": "underlying_data"
     },
     {
-      "ref": "art://conc-coox-b29-run1-200c-2026-08-26-3f27ee",
+      "ref": "art://conc-synth-coox-470k-a-2026-11-11-cde345",
       "kind": "dataset",
       "role": "underlying_data"
     },
     {
-      "ref": "art://conc-coox-b29-run4-210c-2026-08-26-4f188f",
+      "ref": "art://conc-synth-coox-480k-a-2026-11-11-def456",
       "kind": "dataset",
       "role": "underlying_data"
     },
     {
-      "ref": "art://conc-coox-b29-run2-220c-2026-08-26-2cca6b",
+      "ref": "art://conc-synth-coox-490k-a-2026-11-11-efa567",
       "kind": "dataset",
       "role": "underlying_data"
     },
     {
-      "ref": "art://design-campaign-next-2026-08-26-9ed9d4",
+      "ref": "art://design-campaign-next-2026-11-11-3d4e5f",
       "kind": "artifact",
       "role": "supporting",
       "notes": "The proposed decisive follow-up experiment (basin discrimination), included so the proposal is auditable."
     }
   ],
-  "notes": "A REAL publication record over the artifacts this project actually produced, written so tcat-report has something true to run against rather than a synthetic example. Status is in_preparation and the DOI fields are absent because they do not exist yet -- inventing a placeholder is how placeholders reach published records. The artifact ids are those of the 2026-09-02 monolith execution; the campaign record that tracked them (campaign-b29.json) was retired with the monolith on 2026-09-08 and nothing re-mints them until a campaign-record writer lands in build_03_fit.py."
+  "notes": "A SYNTHETIC publication record with the shape of a real one, so tcat-report has a complete document to run against: a campaign fit, the concentration datasets under it, and a proposed follow-up design. The artifact ids are illustrative and resolve in no store, so against an empty store every provenance-backed item is a gap -- which is what the tests read. Status is drafting and the DOI fields are absent because they do not exist yet -- inventing a placeholder is how placeholders reach published records."
 }

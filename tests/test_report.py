@@ -20,9 +20,8 @@ import pytest
 from tcat_report import report as report_mod
 
 SPOKE = Path(__file__).resolve().parent.parent
-# The CO-oxidation campaign's real publication record, frozen here as the fixture
-# when this tool left that repository (2026-09-09); the live one stays with the
-# campaign.
+# A synthetic publication record with the shape of a CO-oxidation campaign's: a
+# fit, its concentration datasets and a follow-up design, under illustrative ids.
 PUBLICATION = SPOKE / "tests" / "fixtures" / "publication-coox-prbs.json"
 
 
