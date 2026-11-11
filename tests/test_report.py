@@ -119,8 +119,8 @@ def test_split_members_are_read_from_the_member_keys_only():
     corpus = report_mod.Corpus()
     corpus.by_kind["model"] = [("m", {"model_id": "m", "training_data": {"splits": {
         "strategy": "leave_one_batch_out", "grouped_by": ["batch_id"],
-        "train": ["B27", "B28"], "test": ["B29"]}}})]
-    corpus.by_kind["dataset"] = [("d", {"batch_id": "B27", "lineage_id": "L1"})]
+        "train": ["batch-a", "batch-b"], "test": ["batch-c"]}}})]
+    corpus.by_kind["dataset"] = [("d", {"batch_id": "batch-a", "lineage_id": "L1"})]
 
     computed = report_mod._split_leakage_check(corpus)
     assert computed["populated_splits"] == 2
@@ -132,11 +132,11 @@ def test_a_group_in_two_splits_is_caught():
     corpus = report_mod.Corpus()
     corpus.by_kind["model"] = [("m", {"model_id": "m", "training_data": {"splits": {
         "strategy": "grouped_random", "grouped_by": ["batch_id"],
-        "train": ["B27", "B29"], "test": ["B29"]}}})]
-    corpus.by_kind["dataset"] = [("d", {"batch_id": "B27", "lineage_id": "L1"})]
+        "train": ["batch-a", "batch-c"], "test": ["batch-c"]}}})]
+    corpus.by_kind["dataset"] = [("d", {"batch_id": "batch-a", "lineage_id": "L1"})]
 
     computed = report_mod._split_leakage_check(corpus)
-    assert computed["groups_in_more_than_one_split"] == {"B29": ["test", "train"]}
+    assert computed["groups_in_more_than_one_split"] == {"batch-c": ["test", "train"]}
 
 
 def test_a_strategy_of_none_is_not_a_leakage_strategy():
@@ -144,8 +144,8 @@ def test_a_strategy_of_none_is_not_a_leakage_strategy():
     Reporting it as satisfied would be exactly the laundering this refuses."""
     corpus = report_mod.Corpus()
     corpus.by_kind["model"] = [("m", {"model_id": "m", "training_data": {"splits": {
-        "strategy": "none", "grouped_by": ["batch_id"], "train": ["B29"]}}})]
-    corpus.by_kind["dataset"] = [("d", {"batch_id": "B29", "lineage_id": "L1"})]
+        "strategy": "none", "grouped_by": ["batch_id"], "train": ["batch-c"]}}})]
+    corpus.by_kind["dataset"] = [("d", {"batch_id": "batch-c", "lineage_id": "L1"})]
 
     item = {"id": "B2", "section": "Model Development", "text": "..."}
     spec = {"rule": "generated", "computes": "split_leakage_check"}

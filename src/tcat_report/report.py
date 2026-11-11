@@ -16,7 +16,7 @@ Two files drive it, both shipped as package data by the data standard:
   edit, and
 - our **claims file**, which says per item what this project claims and what
   would substantiate it. That file is the decision this tool was blocked on, and
-  it lives as data rather than as code so it can be argued with in a meeting.
+  it lives as data rather than as code so it can be argued with and revised.
 
 The generator walks provenance backwards from every artifact the publication
 document names. The publication document is what makes the starting set defined
