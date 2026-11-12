@@ -68,14 +68,9 @@ def _report_hashed(args, params: dict) -> dict:
 
     `checklist_version` is the one parameter: `--checklist-version` or
     `--param checklist_version=` (the declared spelling), and refused when the two
-    disagree. Every other `--param` is refused by name.
+    disagree. Every other `--param` is refused by name by the SDK
+    (`known_parameters`) before this runs.
     """
-    unknown = sorted(set(params) - KNOWN_PARAMETERS)
-    if unknown:
-        raise ToolError(
-            f"unknown parameter(s) {unknown}; tcat-report reads only "
-            f"{sorted(KNOWN_PARAMETERS)}. The publication itself is hashed from "
-            "--publication, so it cannot be passed as a parameter.")
     flag = str(args.checklist_version)
     version = str(params.get("checklist_version", flag))
     if "checklist_version" in params and flag != DEFAULT_CHECKLIST and flag != version:
@@ -161,6 +156,7 @@ REPORT = Tool(
     max_inputs=0,
     add_arguments=_report_arguments,
     hashed_parameters=_report_hashed,
+    known_parameters=KNOWN_PARAMETERS,
     artifact_name=_report_name,
     default_durability="durable",
     notes="Prototype. Reads a publication document and walks provenance "
