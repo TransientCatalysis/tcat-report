@@ -17,21 +17,12 @@ import json
 from pathlib import Path
 from tcat_report import __version__  # noqa: E402
 from tcat_tool.sdk.contract import RunContext, Tool, ToolError, entry_point
+from tcat_tool.sdk import short_name
 from . import report as report_mod
 
 #: This repository, stamped into every record this tool writes (not hashed:
 #: the identity is the source digest; this says where that source lives).
 SPOKE = "tcat-report"
-
-
-def _short_name(text: str) -> str:
-    """A name segment for an artifact id: lowercase, hyphenated, no run of dashes.
-
-    A local copy of the kinetics library's helper, so a tool with no chemistry in
-    it does not carry that library in its identity; it goes when the SDK offers one.
-    """
-    cleaned = "".join(ch if ch.isalnum() else "-" for ch in text.lower())
-    return "-".join(part for part in cleaned.split("-") if part) or "artifact"
 
 
 #: The one `--param` this tool reads. Anything else is refused rather than hashed
@@ -83,7 +74,7 @@ def _report_hashed(args, params: dict) -> dict:
 
 def _report_name(args, _inputs) -> str:
     document = json.loads(Path(args.publication).read_text(encoding="utf-8"))
-    return _short_name(document.get("publication_id", "publication"))
+    return short_name(document.get("publication_id", "publication"))
 
 
 def _report(ctx: RunContext) -> None:
