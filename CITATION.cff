@@ -4,8 +4,8 @@ title: "tcat-report: a TRACE-AI checklist for a publication, generated from accu
 abstract: >-
   Implements the declared tool `tcat-report`.
 type: software
-version: 0.1.0
-date-released: "2026-09-09"
+version: 0.2.0
+date-released: "2026-11-12"
 license: MIT
 repository-code: "https://github.com/TransientCatalysis/tcat-report"
 keywords:

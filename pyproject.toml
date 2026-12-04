@@ -1,24 +1,35 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "tcat-report"
-version = "0.1.0"
-description = "tcat-report: a TRACE-AI checklist for a publication, generated from accumulated provenance records."
+dynamic = ["version"]
+description = "tcat-report (prototype): a TRACE-AI checklist for a publication, generated from accumulated provenance records."
 readme = "README.md"
 requires-python = ">=3.11"
-license = { text = "MIT" }
+license = "MIT"
+license-files = ["LICENSE"]
 authors = [{ name = "A. J. Medford", email = "ajm@gatech.edu" }]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Chemistry",
+]
 # The tool standard for the SDK and declarations; tcat-* siblings are on GitHub, not
 # PyPI -- install them from git first (CI shows the order), or editable from a checkout.
 dependencies = [
-    "tcat-tool-standard>=0.5",
-    "tcat-kinetics>=0.1",
+    "tcat-tool-standard>=0.7",      # Tool(known_parameters=...), sdk.short_name
+    "tcat-data-standard>=0.12",     # validate_publication, the TRACE-AI profile
 ]
 
 [project.optional-dependencies]
-fit = ["numpy"]
 dev = ["pytest>=7"]
 
 [project.scripts]
@@ -30,12 +41,18 @@ tcat-report = "tcat_report.cli:report_main"
 [project.urls]
 Homepage = "https://github.com/TransientCatalysis/tcat-report"
 "Tool standard" = "https://github.com/TransientCatalysis/tcat-tool-standard"
-"Campaign that uses it" = "https://github.com/TransientCatalysis/tcat-campaign-coox"
+
+[tool.setuptools.dynamic]
+# One source of truth: the package's own `__version__`, read without importing it.
+version = { attr = "tcat_report.__version__" }
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
+# `setup.py` writes `_tcat_build.json` (the commit a wheel was built from) into the
+# package, so a wheel install can name its commit; editable installs are unchanged.
 [tool.setuptools.package-data]
+tcat_report = ["_tcat_build.json"]
 "*" = ["*.json"]
 
 [tool.pytest.ini_options]

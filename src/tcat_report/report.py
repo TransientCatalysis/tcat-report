@@ -16,7 +16,7 @@ Two files drive it, both shipped as package data by the data standard:
   edit, and
 - our **claims file**, which says per item what this project claims and what
   would substantiate it. That file is the decision this tool was blocked on, and
-  it lives as data rather than as code so it can be argued with in a meeting.
+  it lives as data rather than as code so it can be argued with and revised.
 
 The generator walks provenance backwards from every artifact the publication
 document names. The publication document is what makes the starting set defined
@@ -112,8 +112,36 @@ def _classify(document: dict) -> str:
     return "other"
 
 
-def gather(publication: dict, store: Path) -> Corpus:
-    """Walk provenance backwards from every artifact the publication names."""
+def _store(store):
+    """A store object from a store or its root directory."""
+    if hasattr(store, "exists") and hasattr(store, "path_for"):
+        return store
+    from tcat_tool.sdk.store.local import LocalStore
+
+    return LocalStore(Path(store))
+
+
+def _locate(store, ref: str):
+    """The committed artifact directory for `ref`, or None when the store lacks it.
+
+    Through the store's own API rather than a directory search: `rglob(ref)` matched
+    ANY path component named like the ref (a staging directory, an uncommitted
+    payload, a nested file) and returned the first in filesystem order, so what
+    resolved depended on what else lay under the root."""
+    try:
+        if not store.exists(ref):
+            return None
+        return Path(store.path_for(ref))
+    except ValueError:
+        # not an artifact id at all: nothing in a store can be that ref
+        return None
+
+
+def gather(publication: dict, store) -> Corpus:
+    """Walk provenance backwards from every artifact the publication names.
+
+    `store` is a store (`exists`, `path_for`) or its root directory."""
+    store = _store(store)
     corpus = Corpus()
     frontier = []
     for entry in publication.get("artifacts", []):
@@ -130,7 +158,7 @@ def gather(publication: dict, store: Path) -> Corpus:
         seen.add(ref)
         corpus.depth = max(corpus.depth, depth)
 
-        directory = next(store.rglob(ref), None)
+        directory = _locate(store, ref)
         if directory is None or not directory.is_dir():
             corpus.unresolved.append(ref)
             continue
@@ -394,11 +422,11 @@ RULES = {"structural": _structural, "generated": _generated,
          "manuscript": _gap, "out_of_scope": _gap}
 
 
-def build(publication: dict, store: Path, version: str = "2.2.0") -> dict:
-    """The filled checklist, as a document."""
+def build(publication: dict, store, version: str = "2.2.0") -> dict:
+    """The filled checklist, as a document. `store` is a store or its root."""
     checklist = trace_ai_checklist(version)
     claims = trace_ai_claims(version)
-    corpus = gather(publication, Path(store))
+    corpus = gather(publication, store)
 
     findings = []
     for item in checklist["items"]:
